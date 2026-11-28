@@ -1,0 +1,51 @@
+{% comment %}
+  Section: FIKN Referral & First-Time Perks Hub
+  File: sections/fikn-referral-hub.liquid
+  Designed for Customer Account / Loyalty landing page integration with Nector.
+{% endcomment %}
+
+<section class="fikn-section fikn-surface-charcoal">
+  <div class="fikn-container">
+    <div class="fikn-grid-2">
+      <div>
+        <span class="fikn-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2 class="fikn-h2" style="margin-top:0.5rem;">{{ section.settings.heading }}</h2>
+        <p class="fikn-lead" style="margin-top:0.85rem;">{{ section.settings.body }}</p>
+        {% if customer %}
+          <div style="margin-top:1.5rem;padding:1rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark);">
+            <div style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--fikn-brass);">Your Member Referral Link</div>
+            <code style="display:block;margin-top:0.4rem;color:var(--fikn-bone);">{{ shop.url }}/?ref=FIKN-{{ customer.id }}</code>
+          </div>
+        {% else %}
+          <div style="margin-top:1.5rem;">
+            <a href="{{ routes.account_login_url }}" class="fikn-btn fikn-btn--brass">Sign In to Unlock Referral Link</a>
+          </div>
+        {% endif %}
+      </div>
+      <div class="fikn-pyramid">
+        <div class="fikn-pyramid__tier">
+          <div class="fikn-pyramid__label">First-Time Code</div>
+          <div>{{ section.settings.first_offer }}</div>
+        </div>
+        <div class="fikn-pyramid__tier">
+          <div class="fikn-pyramid__label">Collector's Edition Loop</div>
+          <div>{{ section.settings.collector_offer }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FIKN Referral & Offers",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Refer & Earn FIKN Money" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Give ₹200. Get ₹200 FIKN Money." },
+    { "type": "textarea", "id": "body", "label": "Description", "default": "Invite friends to try FIKN. They save ₹200 on their first order, and you earn ₹200 FIKN Money in your Nector wallet." },
+    { "type": "text", "id": "first_offer", "label": "First Order Offer", "default": "Use code FIRSTELIXIR for ₹150 off your first 50 ml bottle." },
+    { "type": "text", "id": "collector_offer", "label": "Collector's Offer", "default": "Earn ₹500 FIKN Money via Nector on the 3 × 8 ml Collector's Edition." }
+  ],
+  "presets": [{ "name": "FIKN Referral & Offers" }]
+}
+{% endschema %}

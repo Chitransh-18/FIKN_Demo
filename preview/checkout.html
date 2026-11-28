@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout &amp; Payment Gateway — FIKN Elixir House</title>
+  <link rel="stylesheet" href="assets/fikn-tokens.css">
+</head>
+<body>
+  <main class="fikn-section">
+    <div class="fikn-container">
+      <div style="max-width:760px;margin-bottom:2rem;">
+        <span class="fikn-eyebrow">Demo Checkout + Razorpay / UPI / COD Gateway</span>
+        <h1 class="fikn-h1" style="margin-top:0.5rem;">Complete Your Order</h1>
+        <div class="fikn-notice-banner" style="margin-top:1rem;">
+          <strong>Shopify Native Note:</strong> Live Shopify uses hosted <code>/checkout</code> paired with Razorpay / PayU / Cashfree (UPI, Cards, Netbanking, Partial COD). This interactive demo simulates that gateway + first-time promo &amp; FIKN Money redemption.
+        </div>
+      </div>
+
+      <div class="fikn-grid-2" style="align-items:start;">
+        <form id="demo-checkout-form" style="background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark);padding:2rem;display:grid;gap:1.1rem;">
+          <h2 class="fikn-h3">1. Delivery Details</h2>
+          <div style="display:grid;gap:0.4rem;">
+            <label for="co-name" style="font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--fikn-text-ash);">Full Name</label>
+            <input id="co-name" required type="text" placeholder="Aarav Sharma" style="padding:0.75rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);">
+          </div>
+          <div style="display:grid;gap:0.4rem;">
+            <label for="co-email" style="font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--fikn-text-ash);">Email (For Tracking &amp; FIKN Money)</label>
+            <input id="co-email" required type="email" placeholder="aarav@example.com" style="padding:0.75rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
+            <div>
+              <label for="co-city" style="display:block;margin-bottom:0.4rem;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--fikn-text-ash);">City</label>
+              <input id="co-city" required type="text" placeholder="Mumbai" style="width:100%;padding:0.75rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);">
+            </div>
+            <div>
+              <label for="co-pin" style="display:block;margin-bottom:0.4rem;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--fikn-text-ash);">PIN Code</label>
+              <input id="co-pin" required type="text" pattern="[0-9]{6}" placeholder="400001" style="width:100%;padding:0.75rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);">
+            </div>
+          </div>
+
+          <h2 class="fikn-h3" style="margin-top:0.75rem;">2. Demo Payment Gateway (Razorpay India Mode)</h2>
+          <div class="fikn-gw-tabs" role="tablist">
+            <button type="button" class="fikn-gw-tab is-active" data-gw="upi">UPI / GPay / Paytm</button>
+            <button type="button" class="fikn-gw-tab" data-gw="card">Card (Visa / RuPay)</button>
+            <button type="button" class="fikn-gw-tab" data-gw="cod">COD / Partial COD</button>
+          </div>
+
+          <div id="gw-panel-upi" style="padding:1rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark);">
+            <div style="font-size:0.75rem;color:var(--fikn-brass);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;">Instant UPI Gateway (+₹50 Prepaid Perk Applied)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+              <span class="fikn-pay-badge">G Pay</span>
+              <span class="fikn-pay-badge">Paytm</span>
+              <span class="fikn-pay-badge">PhonePe / UPI</span>
+            </div>
+            <input id="gw-upi-id" type="text" placeholder="yourname@okaxis (demo UPI ID)" style="width:100%;padding:0.7rem;background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);font-size:0.84rem;">
+          </div>
+
+          <div id="gw-panel-card" style="display:none;padding:1rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark);">
+            <div style="font-size:0.75rem;color:var(--fikn-brass);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;">Tokenized Card Gateway (Demo Only — Never Enter Real Cards)</div>
+            <div style="display:grid;gap:0.6rem;">
+              <input type="text" placeholder="4111 •••• •••• 1111 (Demo Card)" style="padding:0.7rem;background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);font-size:0.84rem;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+                <input type="text" placeholder="MM / YY" style="padding:0.7rem;background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);font-size:0.84rem;">
+                <input type="text" placeholder="CVV" style="padding:0.7rem;background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);font-size:0.84rem;">
+              </div>
+            </div>
+          </div>
+
+          <div id="gw-panel-cod" style="display:none;padding:1rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark);font-size:0.84rem;color:var(--fikn-text-ash);">
+            <strong style="color:var(--fikn-bone);display:block;margin-bottom:0.35rem;">Cash on Delivery / Partial COD</strong>
+            Free shipping across India. Partial COD advance (where applicable) is 100% refundable if canceled before dispatch and non-refundable on doorstep rejection (RTO).
+          </div>
+
+          <button type="submit" class="fikn-btn fikn-btn--brass fikn-btn--full" id="co-submit-btn" style="margin-top:0.5rem;">Authorize &amp; Place Demo Order</button>
+        </form>
+
+        <div style="background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark);padding:2rem;" id="co-summary"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/fikn-store.js"></script>
+  <script src="assets/preview-app.js"></script>
+  <script>
+    (async function () {
+      await window.FIKNPreview.initPage('checkout');
+      const cart = JSON.parse(localStorage.getItem('fikn_demo_cart_v1') || '[]');
+      const sumEl = document.getElementById('co-summary');
+      let selectedGw = 'upi';
+      let promoApplied = false;
+      let redeemMoney = false;
+
+      const userCredit = Number(localStorage.getItem('fikn_demo_wallet_v1') || 0);
+
+      function renderSummary() {
+        if (!cart.length) {
+          sumEl.innerHTML = `
+            <h2 class="fikn-h3">Bag Summary</h2>
+            <p style="color:var(--fikn-text-ash);margin:1rem 0;">Your bag is currently empty.</p>
+            <a href="collection.html" class="fikn-btn fikn-btn--primary">Shop Elixirs</a>
+          `;
+          return;
+        }
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const promoDiscount = promoApplied ? 150 : 0;
+        const upiPerk = selectedGw === 'upi' ? 50 : 0;
+        const walletUsed = redeemMoney ? Math.min(userCredit, Math.max(0, subtotal - promoDiscount - upiPerk)) : 0;
+        const finalTotal = Math.max(0, subtotal - promoDiscount - upiPerk - walletUsed);
+        const earnsCredit = cart.some((i) => i.handle === 'collectors-edition');
+
+        sumEl.innerHTML = `
+          <h2 class="fikn-h3" style="margin-bottom:1.1rem;">Order Summary</h2>
+          <div style="display:grid;gap:0.85rem;border-bottom:1px solid var(--fikn-border-dark);padding-bottom:1rem;">
+            ${cart.map((i) => `<div style="display:flex;justify-content:space-between;font-size:0.9rem;"><span>${i.title} × ${i.qty}</span><strong>${window.FIKN.formatINR(i.price * i.qty)}</strong></div>`).join('')}
+          </div>
+
+          <div style="margin-top:1rem;padding:0.9rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark);">
+            <div style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--fikn-brass);margin-bottom:0.45rem;">First-Time Offer Code (Proposed Demo)</div>
+            <div style="display:flex;gap:0.5rem;">
+              <input id="promo-input" type="text" value="${promoApplied ? 'FIRSTELIXIR' : ''}" placeholder="Try FIRSTELIXIR or REWARD200" style="min-width:0;flex:1;padding:0.55rem 0.75rem;background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);font-size:0.8rem;">
+              <button type="button" id="apply-promo-btn" class="fikn-btn fikn-btn--primary fikn-btn--sm">${promoApplied ? 'Applied' : 'Apply'}</button>
+            </div>
+            ${userCredit > 0 ? `
+              <label style="display:flex;align-items:center;gap:0.5rem;margin-top:0.75rem;font-size:0.8rem;color:var(--fikn-bone);">
+                <input type="checkbox" id="redeem-wallet-cb" ${redeemMoney ? 'checked' : ''}>
+                Redeem ${userCredit} FIKN Money (₹${userCredit} wallet balance)
+              </label>` : ''}
+          </div>
+
+          <div style="display:grid;gap:0.45rem;margin-top:1rem;font-size:0.85rem;color:var(--fikn-text-ash);">
+            <div style="display:flex;justify-content:space-between;"><span>Shipping (India)</span><span>FREE</span></div>
+            ${promoDiscount ? `<div style="display:flex;justify-content:space-between;color:var(--fikn-brass);"><span>First-Time Offer (FIRSTELIXIR)</span><span>−₹${promoDiscount}</span></div>` : ''}
+            ${upiPerk ? `<div style="display:flex;justify-content:space-between;color:var(--fikn-brass);"><span>Prepaid UPI Bonus</span><span>−₹${upiPerk}</span></div>` : ''}
+            ${walletUsed ? `<div style="display:flex;justify-content:space-between;color:var(--fikn-brass);"><span>FIKN Money Redeemed</span><span>−₹${walletUsed}</span></div>` : ''}
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid var(--fikn-border-dark);font-size:1.2rem;">
+            <strong>Payable Total</strong><strong>${window.FIKN.formatINR(finalTotal)}</strong>
+          </div>
+          ${earnsCredit ? `<div style="margin-top:1rem;padding:0.75rem;background:rgba(176,141,87,0.14);font-size:0.8rem;">Includes <strong>₹500 FIKN Money</strong> credited via Nector on delivery.</div>` : ''}
+        `;
+
+        document.getElementById('apply-promo-btn').addEventListener('click', () => {
+          const val = (document.getElementById('promo-input').value || '').trim().toUpperCase();
+          if (val === 'FIRSTELIXIR' || val === 'REWARD200') {
+            promoApplied = true;
+            renderSummary();
+          } else {
+            alert('Try demo code FIRSTELIXIR for ₹150 off your first order.');
+          }
+        });
+
+        const cb = document.getElementById('redeem-wallet-cb');
+        if (cb) {
+          cb.addEventListener('change', () => {
+            redeemMoney = cb.checked;
+            renderSummary();
+          });
+        }
+      }
+
+      document.querySelectorAll('.fikn-gw-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.fikn-gw-tab').forEach((t) => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          selectedGw = tab.dataset.gw;
+          document.getElementById('gw-panel-upi').style.display = selectedGw === 'upi' ? 'block' : 'none';
+          document.getElementById('gw-panel-card').style.display = selectedGw === 'card' ? 'block' : 'none';
+          document.getElementById('gw-panel-cod').style.display = selectedGw === 'cod' ? 'block' : 'none';
+          renderSummary();
+        });
+      });
+
+      renderSummary();
+
+      document.getElementById('demo-checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!cart.length) {
+          alert('Add at least one item to your bag before placing a demo order.');
+          return;
+        }
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const promoDiscount = promoApplied ? 150 : 0;
+        const upiPerk = selectedGw === 'upi' ? 50 : 0;
+        const walletUsed = redeemMoney ? Math.min(userCredit, Math.max(0, subtotal - promoDiscount - upiPerk)) : 0;
+        const finalTotal = Math.max(0, subtotal - promoDiscount - upiPerk - walletUsed);
+        const creditEarned = cart.some((i) => i.handle === 'collectors-edition') ? 500 : 0;
+
+        const name = document.getElementById('co-name').value.trim();
+        const email = document.getElementById('co-email').value.trim();
+        const city = document.getElementById('co-city').value.trim();
+        const gwLabel = selectedGw === 'upi' ? 'UPI / GPay (Demo Gateway)' : selectedGw === 'card' ? 'Card (Demo Gateway)' : 'COD / Partial COD';
+
+        const orders = JSON.parse(localStorage.getItem('fikn_demo_orders_v1') || '[]');
+        orders.unshift({
+          orderId: 'FIKN-' + Math.floor(100000 + Math.random() * 900000),
+          date: new Date().toLocaleDateString('en-IN'),
+          name,
+          email,
+          city,
+          payment: gwLabel,
+          total: finalTotal,
+          creditEarned,
+          status: 'Payment Authorized • Preparing Dispatch (1–2 Business Days)',
+          items: cart
+        });
+        localStorage.setItem('fikn_demo_orders_v1', JSON.stringify(orders));
+        localStorage.setItem('fikn_demo_wallet_v1', String(Math.max(0, userCredit - walletUsed + creditEarned)));
+        localStorage.setItem('fikn_demo_user_v1', JSON.stringify({ name, email }));
+        localStorage.removeItem('fikn_demo_cart_v1');
+        window.location.href = 'account.html?placed=1';
+      });
+    })();
+  </script>
+</body>
+</html>

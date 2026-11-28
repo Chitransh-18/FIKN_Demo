@@ -1,0 +1,48 @@
+{% comment %}
+  Section: The Elixir Difference (30%+ Oil, Grasse, Maceration)
+  File: sections/fikn-elixir-standard.liquid
+{% endcomment %}
+
+<section class="fikn-section fikn-surface-bone">
+  <div class="fikn-container fikn-reveal">
+    <span class="fikn-eyebrow">{{ section.settings.eyebrow }}</span>
+    <h2 class="fikn-h2" style="margin-top:0.5rem;max-width:18ch;">{{ section.settings.heading }}</h2>
+    <p class="fikn-lead" style="margin-top:0.85rem;">{{ section.settings.body }}</p>
+
+    <div class="fikn-proof-grid">
+      {% for block in section.blocks %}
+        <article class="fikn-proof-card {% if block.settings.is_highlight %}fikn-proof-card--highlight{% endif %}" {{ block.shopify_attributes }}>
+          <span class="fikn-eyebrow">{{ block.settings.label }}</span>
+          <h3 class="fikn-h3" style="margin-top:0.5rem;">{{ block.settings.concentration }}</h3>
+          <div class="fikn-proof-bar"><span style="width: {{ block.settings.bar_percent }}%;"></span></div>
+          <p style="font-size:0.86rem;opacity:0.85;margin:0;">{{ block.settings.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "The Elixir Difference",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Elixir Difference" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why wear alcohol mist when you can wear an Elixir?" },
+    { "type": "textarea", "id": "body", "label": "Description", "default": "FIKN crafts small-batch Elixirs with 30%+ French oils from Grasse and dedicated maceration & maturation so notes settle smoothly." }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Concentration Tier",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Category", "default": "Standard EDT" },
+        { "type": "text", "id": "concentration", "label": "Oil %", "default": "5% – 10% Oil" },
+        { "type": "range", "id": "bar_percent", "min": 10, "max": 100, "step": 5, "default": 25, "label": "Fill %" },
+        { "type": "textarea", "id": "description", "label": "Summary", "default": "High alcohol top burst that evaporates quickly in warm weather." },
+        { "type": "checkbox", "id": "is_highlight", "label": "Highlight as FIKN", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "The Elixir Difference" }]
+}
+{% endschema %}

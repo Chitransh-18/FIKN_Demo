@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gifting Hub — FIKN Elixir House</title>
+  <link rel="stylesheet" href="assets/fikn-tokens.css">
+</head>
+<body>
+  <main>
+    <section class="fikn-section">
+      <div class="fikn-container">
+        <div style="max-width:680px;margin-bottom:2.5rem;">
+          <span class="fikn-eyebrow">Gifting Hub</span>
+          <h1 class="fikn-h1" style="margin-top:0.5rem;">Gift Fine Fragrance Without Guessing His Taste.</h1>
+          <p class="fikn-lead" style="margin-top:0.85rem;">
+            Buying perfume for someone else is risky when sealed bottles cannot be returned for scent preference. Use our <strong>Who Is It For?</strong> picker or choose the Four Play Gift Set covering all four FIKN identities.
+          </p>
+        </div>
+
+        <div class="fikn-quiz-box" data-fikn-gifting-picker></div>
+      </div>
+    </section>
+
+    <section class="fikn-section fikn-surface-charcoal">
+      <div class="fikn-container">
+        <span class="fikn-eyebrow">All Giftable Sets</span>
+        <h2 class="fikn-h2" style="margin-top:0.5rem;margin-bottom:2rem;">Curated Gift Boxes</h2>
+        <div class="fikn-grid-3" id="gifting-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/fikn-store.js"></script>
+  <script src="assets/preview-app.js"></script>
+  <script>
+    (async function () {
+      const catalog = await window.FIKNPreview.loadCatalog();
+      const giftSets = catalog.products.filter((p) => p.category === 'bundles' || p.category === 'discovery');
+      document.getElementById('gifting-grid').innerHTML = giftSets.map(window.FIKNPreview.productCardHtml).join('');
+      await window.FIKNPreview.initPage('gifting');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% comment %}
+  Section: Interactive Fragrance Finder
+  File: sections/fikn-fragrance-finder.liquid
+  Hydrates automatically via assets/fikn-store.js ([data-fikn-quiz]) with zero external quiz app fees.
+{% endcomment %}
+
+<section class="fikn-section fikn-surface-charcoal" id="fragrance-finder">
+  <div class="fikn-container">
+    <div style="text-align:center;max-width:640px;margin:0 auto 2.5rem;">
+      <span class="fikn-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="fikn-h2" style="margin-top:0.5rem;">{{ section.settings.heading }}</h2>
+      <p class="fikn-lead" style="margin:0.85rem auto 0;">{{ section.settings.subheading }}</p>
+    </div>
+
+    <div class="fikn-quiz-box" data-fikn-quiz></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FIKN Fragrance Finder",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "7-Step Guided Discovery + Layering" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find Your Fragrance & Custom Blend" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Answer seven quick questions on scent mood, climate, drydown, and layering—matched directly to our 30%+ French oil lineup plus an optional 2-Elixir blend." }
+  ],
+  "presets": [{ "name": "FIKN Fragrance Finder" }]
+}
+{% endschema %}

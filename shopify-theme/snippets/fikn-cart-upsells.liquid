@@ -1,0 +1,39 @@
+{% comment %}
+  Snippet: FIKN Cart Drawer Perk Bar, Bundle Upsell & Trust Strip
+  File: snippets/fikn-cart-upsells.liquid
+  Render inside Dawn's snippets/cart-drawer.liquid above/below cart items.
+{% endcomment %}
+
+<div class="fikn-drawer__perk">
+  {% if cart.total_price >= 199900 %}
+    <strong>Unlocked:</strong> Free Priority Dispatch + Eligible FIKN Money Rewards
+  {% else %}
+    <strong>Free Shipping Included</strong> across India (Prepaid &amp; COD) • Add Collector's Edition for ₹500 FIKN Money Credit
+  {% endif %}
+</div>
+
+{% assign collector = all_products['collectors-edition'] %}
+{% if collector != blank %}
+  <div style="margin-top:1rem;padding:0.9rem;border:1px solid var(--fikn-border-dark);background:var(--fikn-bg-obsidian);border-radius:4px;">
+    <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--fikn-gold);margin-bottom:0.35rem;">Smart Add-On</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+      <div>
+        <div style="font-size:0.88rem;font-weight:600;">{{ collector.title }}</div>
+        <div style="font-size:0.76rem;color:var(--fikn-text-ash);">{{ collector.price | money }} • Includes ₹500 FIKN Money</div>
+      </div>
+      <button
+        type="button"
+        class="fikn-btn fikn-btn--outline fikn-btn--sm"
+        onclick="FIKN.shopifyAddVariant('{{ collector.selected_or_first_available_variant.id }}', 1).then(() => window.location.reload())"
+      >
+        + Add
+      </button>
+    </div>
+  </div>
+{% endif %}
+
+<div class="fikn-trust-strip">
+  <div>30%+ French Oils</div>
+  <div>Free Shipping &amp; COD</div>
+  <div>48h Damage Cover</div>
+</div>

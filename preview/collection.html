@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Elixirs — FIKN Elixir House</title>
+  <link rel="stylesheet" href="assets/fikn-tokens.css">
+</head>
+<body>
+  <main class="fikn-section">
+    <div class="fikn-container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;">
+        <div>
+          <span class="fikn-eyebrow">Shop Elixirs</span>
+          <h1 class="fikn-h1" style="margin-top:0.5rem;">The Complete Collection</h1>
+          <p class="fikn-lead" style="margin-top:0.85rem;">Filter by mood, note family, or occasion—each scent carries its own color wayfinding cue.</p>
+        </div>
+        <a href="finder.html" class="fikn-btn fikn-btn--brass">Find Your Fragrance</a>
+      </div>
+
+      <div style="display:grid;gap:1.1rem;margin:2rem 0;padding:1.35rem;background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+          <div>
+            <div style="font-size:0.66rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--fikn-brass);margin-bottom:0.45rem;">Filter by Note Family</div>
+            <div class="fikn-pill-row" id="family-filters">
+              <button type="button" class="fikn-pill is-active" data-family="all">All</button>
+              <button type="button" class="fikn-pill" data-family="Oud & Amber">Oud &amp; Amber</button>
+              <button type="button" class="fikn-pill" data-family="Leather & Spice">Leather &amp; Spice</button>
+              <button type="button" class="fikn-pill" data-family="Green & Woody">Green &amp; Woody</button>
+              <button type="button" class="fikn-pill" data-family="Fresh & Musky">Fresh &amp; Musky</button>
+              <button type="button" class="fikn-pill" data-family="Discovery Set">Discovery</button>
+              <button type="button" class="fikn-pill" data-family="Gift Set">Gift Sets</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <label for="occasion-select" style="font-size:0.7rem;color:var(--fikn-text-ash);text-transform:uppercase;letter-spacing:0.12em;">Occasion</label>
+            <select id="occasion-select" style="background:var(--fikn-ink);color:var(--fikn-bone);border:1px solid var(--fikn-border-dark-strong);padding:0.5rem 0.75rem;font-size:0.82rem;">
+              <option value="all">All Occasions</option>
+              <option value="Formal & Evening">Formal &amp; Evening</option>
+              <option value="Date Night">Date Night</option>
+              <option value="Daily & Travel">Daily &amp; Travel</option>
+              <option value="All-Day">All-Day Versatility</option>
+              <option value="Gifting">Gifting</option>
+            </select>
+
+            <label for="sort-select" style="font-size:0.7rem;color:var(--fikn-text-ash);text-transform:uppercase;letter-spacing:0.12em;">Sort</label>
+            <select id="sort-select" style="background:var(--fikn-ink);color:var(--fikn-bone);border:1px solid var(--fikn-border-dark-strong);padding:0.5rem 0.75rem;font-size:0.82rem;">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="fikn-grid-4" id="collection-grid"></div>
+    </div>
+  </main>
+
+  <script src="assets/fikn-store.js"></script>
+  <script src="assets/preview-app.js"></script>
+  <script>
+    (async function () {
+      const catalog = await window.FIKNPreview.loadCatalog();
+      let activeFamily = 'all';
+      let activeOccasion = 'all';
+      let sortMode = 'featured';
+
+      function renderGrid() {
+        let items = catalog.products.slice();
+        if (activeFamily !== 'all') items = items.filter((p) => p.family === activeFamily);
+        if (activeOccasion !== 'all') items = items.filter((p) => p.occasionFilter === activeOccasion);
+        if (sortMode === 'price-asc') items.sort((a, b) => a.price - b.price);
+        if (sortMode === 'price-desc') items.sort((a, b) => b.price - a.price);
+        const grid = document.getElementById('collection-grid');
+        grid.innerHTML = items.length
+          ? items.map(window.FIKNPreview.productCardHtml).join('')
+          : '<p style="color:var(--fikn-text-ash);">No Elixirs match that exact filter combination. Try resetting Occasion to All.</p>';
+        window.FIKNPreview.bindAddButtons(grid);
+        window.FIKN.initRevealMotion();
+      }
+
+      document.querySelectorAll('#family-filters .fikn-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('#family-filters .fikn-pill').forEach((p) => p.classList.remove('is-active'));
+          pill.classList.add('is-active');
+          activeFamily = pill.dataset.family;
+          renderGrid();
+        });
+      });
+
+      document.getElementById('occasion-select').addEventListener('change', (e) => {
+        activeOccasion = e.target.value;
+        renderGrid();
+      });
+
+      document.getElementById('sort-select').addEventListener('change', (e) => {
+        sortMode = e.target.value;
+        renderGrid();
+      });
+
+      await window.FIKNPreview.initPage('collection');
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

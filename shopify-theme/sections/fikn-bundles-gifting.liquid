@@ -1,0 +1,73 @@
+{% comment %}
+  Section: Gifting & Signature Bundles (AOV Drivers)
+  File: sections/fikn-bundles-gifting.liquid
+{% endcomment %}
+
+<section class="fikn-section fikn-surface-charcoal">
+  <div class="fikn-container">
+    <span class="fikn-eyebrow">{{ section.settings.eyebrow }}</span>
+    <h2 class="fikn-h2" style="margin-top:0.5rem;">{{ section.settings.heading }}</h2>
+    <p class="fikn-lead" style="margin-top:0.75rem;">{{ section.settings.subheading }}</p>
+
+    <div class="fikn-grid-3" style="margin-top:2.25rem;">
+      {% for block in section.blocks %}
+        {% assign bundle = block.settings.product %}
+        {% if bundle != blank %}
+          <article class="fikn-card" {{ block.shopify_attributes }}>
+            <a href="{{ bundle.url }}" class="fikn-card__media">
+              {% if block.settings.tag != blank %}
+                <span class="fikn-badge">{{ block.settings.tag }}</span>
+              {% endif %}
+              {{ bundle.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: bundle.title }}
+            </a>
+            <div class="fikn-card__body">
+              <span class="fikn-card__sub">{{ block.settings.role_label }}</span>
+              <h3 class="fikn-card__title"><a href="{{ bundle.url }}">{{ bundle.title }}</a></h3>
+              <p class="fikn-card__notes">{{ block.settings.summary }}</p>
+              <div class="fikn-card__footer">
+                <div class="fikn-price-row">
+                  <span class="fikn-price">{{ bundle.price | money }}</span>
+                  {% if bundle.compare_at_price > bundle.price %}
+                    <span class="fikn-mrp">{{ bundle.compare_at_price | money }}</span>
+                  {% endif %}
+                </div>
+                <button
+                  type="button"
+                  class="fikn-btn fikn-btn--primary fikn-btn--sm fikn-btn--full"
+                  onclick="FIKN.shopifyAddVariant('{{ bundle.selected_or_first_available_variant.id }}', 1).then(() => window.location.href = '/cart')"
+                >
+                  Add Bundle To Bag
+                </button>
+              </div>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FIKN Bundles & Gifting",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Wardrobe & Gifting" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Curated Sets Built for Value & Occasions" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Pair daytime freshness with evening depth, or gift all four FIKN identities in one luxury box." }
+  ],
+  "blocks": [
+    {
+      "type": "bundle",
+      "name": "Bundle Product",
+      "limit": 3,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Bundle Product" },
+        { "type": "text", "id": "tag", "label": "Badge", "default": "Luxury Gifting" },
+        { "type": "text", "id": "role_label", "label": "Role Label", "default": "Complete Wardrobe" },
+        { "type": "textarea", "id": "summary", "label": "Short Pitch" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FIKN Bundles & Gifting" }]
+}
+{% endschema %}

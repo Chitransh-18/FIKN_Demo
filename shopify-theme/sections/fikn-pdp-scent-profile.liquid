@@ -1,0 +1,73 @@
+{% comment %}
+  Section: PDP Scent Architecture (Metafield-Driven)
+  File: sections/fikn-pdp-scent-profile.liquid
+  Uses Shopify Product Metafields:
+    custom.top_notes, custom.heart_notes, custom.base_notes,
+    custom.intensity_score, custom.projection_score, custom.warmth_score,
+    custom.occasions, custom.oil_concentration
+{% endcomment %}
+
+<section class="fikn-section">
+  <div class="fikn-container fikn-grid-2">
+    <div>
+      <span class="fikn-eyebrow">Olfactory Architecture</span>
+      <h2 class="fikn-h2" style="margin-top:0.5rem;">How {{ product.title }} Unfolds</h2>
+
+      <div class="fikn-pyramid">
+        <div class="fikn-pyramid__tier">
+          <div class="fikn-pyramid__label">Top Notes — First 15 Minutes</div>
+          <div>{{ product.metafields.custom.top_notes | default: 'Configure custom.top_notes metafield' }}</div>
+        </div>
+        <div class="fikn-pyramid__tier">
+          <div class="fikn-pyramid__label">Heart Notes — Hours 1 to 4</div>
+          <div>{{ product.metafields.custom.heart_notes | default: 'Configure custom.heart_notes metafield' }}</div>
+        </div>
+        <div class="fikn-pyramid__tier">
+          <div class="fikn-pyramid__label">Base Notes — The Long Drydown</div>
+          <div>{{ product.metafields.custom.base_notes | default: 'Configure custom.base_notes metafield' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <span class="fikn-eyebrow">Performance &amp; Wear Guide</span>
+      <h3 class="fikn-h3" style="margin-top:0.5rem;">30%+ French Perfume Oil Profile</h3>
+
+      <div class="fikn-meter">
+        <div class="fikn-meter__row">
+          <span>Intensity</span>
+          <div class="fikn-meter__track"><div class="fikn-meter__fill" style="width:{{ product.metafields.custom.intensity_score | default: 85 }}%"></div></div>
+          <span>{{ product.metafields.custom.intensity_score | default: 85 }}%</span>
+        </div>
+        <div class="fikn-meter__row">
+          <span>Projection</span>
+          <div class="fikn-meter__track"><div class="fikn-meter__fill" style="width:{{ product.metafields.custom.projection_score | default: 82 }}%"></div></div>
+          <span>{{ product.metafields.custom.projection_score | default: 82 }}%</span>
+        </div>
+        <div class="fikn-meter__row">
+          <span>Warmth</span>
+          <div class="fikn-meter__track"><div class="fikn-meter__fill" style="width:{{ product.metafields.custom.warmth_score | default: 75 }}%"></div></div>
+          <span>{{ product.metafields.custom.warmth_score | default: 75 }}%</span>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <div class="fikn-faq-item is-open">
+          <button type="button" class="fikn-faq-trigger" aria-expanded="true">Shipping &amp; Dispatch <span>+</span></button>
+          <div class="fikn-faq-panel">Free India-wide shipping on Prepaid &amp; COD orders. Dispatched within 1–2 business days (2–4 days in Metros, 4–7 days Rest of India).</div>
+        </div>
+        <div class="fikn-faq-item">
+          <button type="button" class="fikn-faq-trigger" aria-expanded="false">Returns &amp; Damaged Delivery Cover <span>+</span></button>
+          <div class="fikn-faq-panel">For hygiene reasons, opened perfumes or scent-preference returns aren't accepted. Damaged, leaking, or wrong items are covered within 48 hours via care@fikn.com.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FIKN PDP Scent Profile",
+  "presets": [{ "name": "FIKN PDP Scent Profile" }]
+}
+{% endschema %}

@@ -1,0 +1,83 @@
+{% comment %}
+  Section: The Four Elixir Identities (With Scent Wayfinding Accent Metafield)
+  File: sections/fikn-four-identities.liquid
+  Reads custom.scent_accent metafield (#A8641F Fame, #7A2E22 Thrill, #5E7F63 Escape, #C9B8A6 Casanova).
+{% endcomment %}
+
+<section class="fikn-section">
+  <div class="fikn-container">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:2.5rem;">
+      <div>
+        <span class="fikn-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2 class="fikn-h2" style="margin-top:0.5rem;">{{ section.settings.heading }}</h2>
+      </div>
+      {% if section.settings.view_all_url != blank %}
+        <a href="{{ section.settings.view_all_url }}" class="fikn-link-secondary">Filter by Mood &amp; Occasion</a>
+      {% endif %}
+    </div>
+
+    <div class="fikn-grid-4">
+      {% for block in section.blocks %}
+        {% assign product = block.settings.product %}
+        {% if product != blank %}
+          <article class="fikn-card fikn-reveal" style="--scent-accent: {{ product.metafields.custom.scent_accent | default: '#B08D57' }};" {{ block.shopify_attributes }}>
+            <a href="{{ product.url }}" class="fikn-card__media">
+              {% if block.settings.badge != blank %}
+                <span class="fikn-badge">{{ block.settings.badge }}</span>
+              {% endif %}
+              {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: product.title }}
+            </a>
+            <div class="fikn-card__body">
+              <span class="fikn-card__sub"><span class="fikn-scent-dot"></span>{{ product.metafields.custom.elixir_subtitle | default: product.type }}</span>
+              <h3 class="fikn-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+              <p class="fikn-card__notes">{{ product.metafields.custom.key_notes | default: product.description | strip_html | truncate: 86 }}</p>
+              <div class="fikn-card__footer">
+                <div class="fikn-price-row">
+                  <span class="fikn-price">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}
+                    <span class="fikn-mrp">{{ product.compare_at_price | money }}</span>
+                  {% endif %}
+                  <span class="fikn-volume-tag">{{ product.metafields.custom.volume | default: '50 ml' }}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                  <button
+                    type="button"
+                    class="fikn-btn fikn-btn--primary fikn-btn--sm"
+                    style="flex:1;"
+                    onclick="FIKN.shopifyAddVariant('{{ product.selected_or_first_available_variant.id }}', 1).then(() => window.location.href = '/cart')"
+                  >
+                    Add To Bag
+                  </button>
+                  <a href="{{ product.url }}" class="fikn-link-secondary">Notes</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FIKN Four Identities",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Four Scent Identities" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Choose by Mood & Occasion" },
+    { "type": "url", "id": "view_all_url", "label": "Collection Link" }
+  ],
+  "blocks": [
+    {
+      "type": "fragrance",
+      "name": "Fragrance Card",
+      "limit": 4,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Select Elixir Product" },
+        { "type": "text", "id": "badge", "label": "Single Card Badge (Max 1)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FIKN Four Identities" }]
+}
+{% endschema %}

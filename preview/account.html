@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account, Referrals &amp; Orders — FIKN Elixir House</title>
+  <link rel="stylesheet" href="assets/fikn-tokens.css">
+</head>
+<body>
+  <main class="fikn-section">
+    <div class="fikn-container" style="max-width:980px;">
+      <span class="fikn-eyebrow">Member Hub (Demo)</span>
+      <h1 class="fikn-h1" style="margin-top:0.5rem;">Account, FIKN Money &amp; Referrals</h1>
+      <p class="fikn-lead" style="margin-top:0.85rem;">
+        In live Shopify, connects to Customer Accounts (<code>/account</code>) and Nector FIKN Money. Includes proposed first-time member offers and a two-sided referral loop.
+      </p>
+
+      <div id="order-placed-banner" class="fikn-notice-banner" style="display:none;margin-top:1.25rem;border-style:solid;color:var(--fikn-bone);">
+        <strong>Demo Order Confirmed!</strong> Your order and updated FIKN Money wallet appear below.
+      </div>
+
+      <div class="fikn-grid-2" style="margin-top:2rem;align-items:start;">
+        <section style="background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark);padding:1.75rem;" id="account-auth-box"></section>
+        <section style="background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark);padding:1.75rem;" id="account-orders-box"></section>
+      </div>
+
+      <section id="referral-hub" style="margin-top:2rem;background:var(--fikn-charcoal);border:1px solid var(--fikn-border-dark);border-top:2px solid var(--fikn-brass);padding:2rem;">
+        <div class="fikn-grid-2">
+          <div>
+            <span class="fikn-eyebrow">Proposed Growth Loop • Refer &amp; Earn</span>
+            <h2 class="fikn-h2" style="margin-top:0.45rem;">Give ₹200. Get ₹200 FIKN Money.</h2>
+            <p style="color:var(--fikn-text-ash);margin:0.75rem 0 1.25rem;font-size:0.9rem;">
+              Share your private referral code with a friend. They save ₹200 on their first Elixir, and you receive ₹200 FIKN Money in your Nector wallet once their order dispatches.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+              <input id="ref-link-box" readonly value="https://fikn.com/?ref=FIKN-MEMBER200" style="min-width:240px;flex:1;padding:0.72rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);font-size:0.82rem;">
+              <button type="button" class="fikn-btn fikn-btn--primary fikn-btn--sm" id="copy-ref-btn">Copy Link</button>
+              <button type="button" class="fikn-btn fikn-btn--brass fikn-btn--sm" id="sim-ref-btn">Simulate Friend Order (+₹200)</button>
+            </div>
+            <div id="ref-feedback" style="font-size:0.78rem;color:var(--fikn-brass);margin-top:0.65rem;"></div>
+          </div>
+
+          <div style="background:var(--fikn-ink);border:1px solid var(--fikn-border-dark);padding:1.35rem;">
+            <span class="fikn-eyebrow">First-Time Member Offers</span>
+            <ul style="list-style:none;padding:0;margin:0.85rem 0 0;display:grid;gap:0.7rem;font-size:0.84rem;color:var(--fikn-text-ash);">
+              <li><strong style="color:var(--fikn-bone);">Code FIRSTELIXIR (Proposed):</strong> ₹150 off your first 50 ml bottle or bundle at checkout.</li>
+              <li><strong style="color:var(--fikn-bone);">Prepaid UPI Bonus (Proposed):</strong> Extra ₹50 instant savings via GPay / Paytm / UPI.</li>
+              <li><strong style="color:var(--fikn-bone);">Collector’s Credit (Existing FIKN):</strong> ₹500 FIKN Money unlocked via Nector on Collector's Edition.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/fikn-store.js"></script>
+  <script src="assets/preview-app.js"></script>
+  <script>
+    (async function () {
+      await window.FIKNPreview.initPage('account');
+      if (new URLSearchParams(window.location.search).get('placed') === '1') {
+        document.getElementById('order-placed-banner').style.display = 'block';
+      }
+
+      function renderAccount() {
+        const user = JSON.parse(localStorage.getItem('fikn_demo_user_v1') || 'null');
+        const orders = JSON.parse(localStorage.getItem('fikn_demo_orders_v1') || '[]');
+        const wallet = Number(localStorage.getItem('fikn_demo_wallet_v1') || 0);
+
+        const authBox = document.getElementById('account-auth-box');
+        if (user) {
+          const codeName = (user.name || 'ELIXIR').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'ELIXIR';
+          document.getElementById('ref-link-box').value = `https://fikn.com/?ref=FIKN-${codeName}200`;
+          authBox.innerHTML = `
+            <span class="fikn-eyebrow">Signed In (Demo Session)</span>
+            <h2 class="fikn-h3" style="margin-top:0.45rem;">${user.name || 'FIKN Member'}</h2>
+            <p style="color:var(--fikn-text-ash);font-size:0.86rem;margin:0.35rem 0 1rem;">${user.email}</p>
+            <div style="padding:0.9rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark);margin-bottom:1.25rem;">
+              <div style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--fikn-brass);">FIKN Money Wallet (Nector Demo)</div>
+              <strong style="font-size:1.4rem;">${wallet} FIKN Money (₹${wallet})</strong>
+            </div>
+            <button type="button" class="fikn-link-secondary" id="demo-logout-btn">Sign Out</button>
+          `;
+          document.getElementById('demo-logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('fikn_demo_user_v1');
+            renderAccount();
+          });
+        } else {
+          authBox.innerHTML = `
+            <span class="fikn-eyebrow">Member Sign In</span>
+            <h2 class="fikn-h3" style="margin-top:0.45rem;margin-bottom:1rem;">Access Orders, Wallet &amp; Referrals</h2>
+            <form id="demo-login-form" style="display:grid;gap:0.85rem;">
+              <input id="login-name" required type="text" placeholder="Your Name" style="padding:0.75rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);">
+              <input id="login-email" required type="email" placeholder="Email Address" style="padding:0.75rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark-strong);color:var(--fikn-bone);">
+              <button type="submit" class="fikn-btn fikn-btn--primary">Sign In (Demo)</button>
+            </form>
+          `;
+          document.getElementById('demo-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            localStorage.setItem('fikn_demo_user_v1', JSON.stringify({
+              name: document.getElementById('login-name').value.trim(),
+              email: document.getElementById('login-email').value.trim()
+            }));
+            renderAccount();
+          });
+        }
+
+        const ordersBox = document.getElementById('account-orders-box');
+        if (!orders.length) {
+          ordersBox.innerHTML = `
+            <span class="fikn-eyebrow">Order History</span>
+            <h2 class="fikn-h3" style="margin-top:0.45rem;">No Orders Placed Yet</h2>
+            <p style="color:var(--fikn-text-ash);font-size:0.88rem;margin:0.75rem 0 1.25rem;">
+              Add a Fragrance or Collector's Edition to your bag and place a demo order via Checkout.
+            </p>
+            <a href="collection.html" class="fikn-btn fikn-btn--brass fikn-btn--sm">Browse Elixirs</a>
+          `;
+        } else {
+          ordersBox.innerHTML = `
+            <span class="fikn-eyebrow">Your Orders (${orders.length})</span>
+            <div style="display:grid;gap:1rem;margin-top:1rem;">
+              ${orders.map((o) => `
+                <div style="padding:1rem;background:var(--fikn-ink);border:1px solid var(--fikn-border-dark);">
+                  <div style="display:flex;justify-content:space-between;font-size:0.9rem;">
+                    <strong>#${o.orderId}</strong>
+                    <strong>${window.FIKN.formatINR(o.total)}</strong>
+                  </div>
+                  <div style="font-size:0.76rem;color:var(--fikn-brass);margin:0.25rem 0;">${o.status}</div>
+                  <div style="font-size:0.78rem;color:var(--fikn-text-ash);">${o.items.map((i) => i.title + ' × ' + i.qty).join(', ')}</div>
+                  <div style="font-size:0.74rem;color:var(--fikn-text-ash);margin-top:0.35rem;">${o.date} • ${o.payment} • ${o.city}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById('copy-ref-btn').addEventListener('click', () => {
+        const box = document.getElementById('ref-link-box');
+        navigator.clipboard?.writeText(box.value);
+        document.getElementById('ref-feedback').textContent = 'Referral link copied to clipboard.';
+      });
+
+      document.getElementById('sim-ref-btn').addEventListener('click', () => {
+        const current = Number(localStorage.getItem('fikn_demo_wallet_v1') || 0);
+        localStorage.setItem('fikn_demo_wallet_v1', String(current + 200));
+        document.getElementById('ref-feedback').textContent = 'Simulated referral reward: +200 FIKN Money added to your wallet (redeemable at Checkout)!';
+        renderAccount();
+      });
+
+      renderAccount();
+    })();
+  </script>
+</body>
+</html>

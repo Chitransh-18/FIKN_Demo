@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "picker": { "type": "fikn-gifting-picker" },
+    "bundles": {
+      "type": "fikn-bundles-gifting",
+      "blocks": {
+        "four_play": { "type": "bundle", "settings": { "product": "four-play", "tag": "Luxury Gifting", "role_label": "All 4 Identities" } },
+        "collectors": { "type": "bundle", "settings": { "product": "collectors-edition", "tag": "₹500 FIKN Money", "role_label": "3 x 8 ml Discovery" } },
+        "combo": { "type": "bundle", "settings": { "product": "collectors-plus-full", "tag": "Milestone Gift", "role_label": "Discovery + Full Size" } }
+      },
+      "block_order": ["four_play", "collectors", "combo"]
+    }
+  },
+  "order": ["picker", "bundles"]
+}

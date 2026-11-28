@@ -1,0 +1,62 @@
+{% comment %}
+  Section: FIKN Liquid-AI Concierge Bot (FIKN Money, Offers & Layering)
+  File: sections/fikn-concierge-bot.liquid
+  Note: Calls a Shopify App Proxy (/apps/fikn-concierge) or falls back cleanly to Liquid/JS deterministic answers.
+  Never store API keys in Liquid templates.
+{% endcomment %}
+
+<button type="button" class="fikn-bot-fab" id="fikn-bot-toggle">Elixir &amp; FIKN Money Bot</button>
+<section class="fikn-bot-panel" id="fikn-bot-panel" aria-label="FIKN Elixir & Rewards Concierge">
+  <div class="fikn-bot-panel__head">
+    <div>
+      <strong style="font-size:0.84rem;letter-spacing:0.1em;text-transform:uppercase;">{{ section.settings.bot_title }}</strong>
+      <span style="display:block;font-size:0.68rem;color:var(--fikn-brass);">Rewards, Offers &amp; Layering</span>
+    </div>
+    <button type="button" class="fikn-icon-btn" id="fikn-bot-close" style="padding:0.3rem 0.6rem;">Close</button>
+  </div>
+  <div class="fikn-bot-panel__msgs" id="fikn-bot-msgs">
+    <div class="fikn-bot-msg">{{ section.settings.welcome_msg }}</div>
+  </div>
+  <div class="fikn-bot-chips">
+    <button type="button" class="fikn-bot-chip" data-liquid-q="money">How to earn FIKN Money?</button>
+    <button type="button" class="fikn-bot-chip" data-liquid-q="offers">First-Time Offers</button>
+    <button type="button" class="fikn-bot-chip" data-liquid-q="referral">Refer &amp; Earn</button>
+    <button type="button" class="fikn-bot-chip" data-liquid-q="layering">Layering Blends</button>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.getElementById('fikn-bot-toggle');
+    const close = document.getElementById('fikn-bot-close');
+    const panel = document.getElementById('fikn-bot-panel');
+    const msgs = document.getElementById('fikn-bot-msgs');
+    if (!toggle || !panel) return;
+    const answers = {
+      money: 'Earn ₹500 FIKN Money via Nector with the Collector’s Edition (1 FIKN Money = ₹1 off future orders).',
+      offers: 'New shoppers: apply code FIRSTELIXIR at checkout or start risk-free with the Collector’s Edition.',
+      referral: 'Share your referral link from My Account to give ₹200 and earn ₹200 FIKN Money.',
+      layering: 'Try 2 sprays FAME + 1 spray CASANOVA for formal depth, or 2 sprays THRILL + 1 spray ESCAPE for cooler spiced leather.'
+    };
+    toggle.addEventListener('click', () => panel.classList.toggle('is-open'));
+    close.addEventListener('click', () => panel.classList.remove('is-open'));
+    panel.querySelectorAll('[data-liquid-q]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        msgs.insertAdjacentHTML('beforeend', '<div class="fikn-bot-msg fikn-bot-msg--user">' + btn.textContent + '</div>');
+        msgs.insertAdjacentHTML('beforeend', '<div class="fikn-bot-msg">' + answers[btn.dataset.liquidQ] + '</div>');
+        msgs.scrollTop = msgs.scrollHeight;
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "FIKN Concierge Bot",
+  "settings": [
+    { "type": "text", "id": "bot_title", "label": "Bot Title", "default": "FIKN Concierge" },
+    { "type": "textarea", "id": "welcome_msg", "label": "Welcome Message", "default": "Ask how to earn ₹500 FIKN Money, claim first-time offers, or layer FIKN Elixirs." }
+  ],
+  "presets": [{ "name": "FIKN Concierge Bot" }]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+{% comment %}
+  Section: Collector's Edition Discovery Funnel Spotlight
+  File: sections/fikn-collectors-spotlight.liquid
+  Reframes the ₹1,049 (3 x 8 ml) box + ₹500 FIKN Money credit as a risk-free full-bottle trial.
+{% endcomment %}
+
+<section class="fikn-section">
+  <div class="fikn-container fikn-grid-2">
+    <div class="fikn-card__media" style="border:1px solid var(--fikn-border-dark);border-radius:4px;">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: section.settings.heading }}
+      {% endif %}
+      <span class="fikn-badge">3 x 8 ml • ₹500 FIKN Money Credit</span>
+    </div>
+
+    <div>
+      <span class="fikn-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="fikn-h2" style="margin-top:0.5rem;">{{ section.settings.heading }}</h2>
+      <p class="fikn-lead" style="margin-top:1rem;">{{ section.settings.description }}</p>
+
+      <div class="fikn-pyramid" style="margin-top:1.75rem;">
+        <div class="fikn-pyramid__tier">
+          <div class="fikn-pyramid__label">01 • Wear-Test All Three Icons</div>
+          <div>8 ml atomizers of <strong>FAME</strong>, <strong>THRILL</strong>, and <strong>ESCAPE</strong> inside a patented pocket hard-case.</div>
+        </div>
+        <div class="fikn-pyramid__tier">
+          <div class="fikn-pyramid__label">02 • Receive ₹500 FIKN Money (Via Nector)</div>
+          <div>Every Collector's Edition unlocks <strong>500 FIKN Money (₹500 off)</strong> toward your full-size 50 ml signature bottle.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:2rem;">
+        {% if section.settings.product != blank %}
+          <button
+            type="button"
+            class="fikn-btn fikn-btn--primary"
+            onclick="FIKN.shopifyAddVariant('{{ section.settings.product.selected_or_first_available_variant.id }}', 1).then(() => window.location.href = '/cart')"
+          >
+            Add Collector's Edition — {{ section.settings.product.price | money }}
+          </button>
+        {% endif %}
+        <a href="{{ section.settings.landing_url }}" class="fikn-btn fikn-btn--outline">Explore The Discovery Experience</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collector's Spotlight",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Collector's Edition Product" },
+    { "type": "image_picker", "id": "image", "label": "Spotlight Visual" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Smart First Purchase" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Never Blind-Buy a Full Bottle Again." },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Test FAME, THRILL, and ESCAPE in real Indian weather and social settings—and earn ₹500 FIKN Money back toward your 50 ml full bottle." },
+    { "type": "url", "id": "landing_url", "label": "Collector's Landing Page Link" }
+  ],
+  "presets": [{ "name": "Collector's Spotlight" }]
+}
+{% endschema %}

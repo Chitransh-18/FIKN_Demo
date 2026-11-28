@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "collectors": {
+      "type": "fikn-collectors-spotlight",
+      "settings": { "product": "collectors-edition" }
+    },
+    "finder": {
+      "type": "fikn-fragrance-finder"
+    }
+  },
+  "order": ["collectors", "finder"]
+}

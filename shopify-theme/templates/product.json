@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "scent_profile": {
+      "type": "fikn-pdp-scent-profile"
+    },
+    "related": {
+      "type": "related-products"
+    }
+  },
+  "order": ["main", "scent_profile", "related"]
+}

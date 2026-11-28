@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "finder": {
+      "type": "fikn-fragrance-finder"
+    }
+  },
+  "order": ["finder"]
+}

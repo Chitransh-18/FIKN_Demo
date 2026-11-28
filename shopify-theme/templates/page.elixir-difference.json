@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "difference": {
+      "type": "fikn-elixir-standard",
+      "blocks": {
+        "edt": { "type": "tier", "settings": { "label": "Standard EDT", "concentration": "5% – 10% Oil", "bar_percent": 25, "description": "High alcohol dilution that fades quickly in warm Indian weather." } },
+        "edp": { "type": "tier", "settings": { "label": "Typical EDP", "concentration": "15% – 20% Oil", "bar_percent": 55, "description": "Moderate wear time; often fades mid-day without reapplication." } },
+        "fikn": { "type": "tier", "settings": { "label": "FIKN Elixir (Brand Claim)", "concentration": "30%+ French Oil", "bar_percent": 95, "is_highlight": true, "description": "Small-batch oils from Grasse with dedicated maceration & maturation." } }
+      },
+      "block_order": ["edt", "edp", "fikn"]
+    },
+    "finder": { "type": "fikn-fragrance-finder" }
+  },
+  "order": ["difference", "finder"]
+}

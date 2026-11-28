@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "hero": {
+      "type": "fikn-hero",
+      "settings": {
+        "eyebrow": "India's Modern Elixir House",
+        "heading": "30%+ French Oil. Zero Compromise.",
+        "subheading": "Four high-concentration Elixirs crafted with oils from Grasse, France—built to outlast standard sprays across Indian days and late nights.",
+        "primary_label": "Find Your Elixir",
+        "primary_link": "#fragrance-finder",
+        "secondary_label": "Shop All Elixirs",
+        "secondary_link": "/collections/all"
+      }
+    },
+    "elixir_standard": {
+      "type": "fikn-elixir-standard",
+      "blocks": {
+        "edt": { "type": "tier", "settings": { "label": "Standard EDT", "concentration": "5% – 10% Oil", "bar_percent": 25, "description": "High alcohol burst that evaporates quickly in warm Indian weather." } },
+        "edp": { "type": "tier", "settings": { "label": "Typical EDP", "concentration": "15% – 20% Oil", "bar_percent": 55, "description": "Moderate wear time; often fades mid-day without reapplication." } },
+        "fikn": { "type": "tier", "settings": { "label": "FIKN Elixir", "concentration": "30%+ French Oil", "bar_percent": 95, "is_highlight": true, "description": "Dense Grasse-sourced perfume oils built for 12+ hour skin wear and rich sillage." } }
+      },
+      "block_order": ["edt", "edp", "fikn"]
+    },
+    "four_identities": {
+      "type": "fikn-four-identities",
+      "settings": { "view_all_url": "/collections/all" },
+      "blocks": {
+        "fame": { "type": "fragrance", "settings": { "product": "fame", "badge": "Signature Icon" } },
+        "thrill": { "type": "fragrance", "settings": { "product": "thrill", "badge": "After-Hours" } },
+        "escape": { "type": "fragrance", "settings": { "product": "escape", "badge": "Daytime Crisp" } },
+        "casanova": { "type": "fragrance", "settings": { "product": "casanova", "badge": "All-Day" } }
+      },
+      "block_order": ["fame", "thrill", "escape", "casanova"]
+    },
+    "fragrance_finder": { "type": "fikn-fragrance-finder" },
+    "collectors_spotlight": {
+      "type": "fikn-collectors-spotlight",
+      "settings": { "product": "collectors-edition", "landing_url": "/pages/collectors-edition" }
+    },
+    "bundles_gifting": {
+      "type": "fikn-bundles-gifting",
+      "blocks": {
+        "four_play": { "type": "bundle", "settings": { "product": "four-play", "tag": "Luxury Gifting", "role_label": "All 4 Identities" } },
+        "combo": { "type": "bundle", "settings": { "product": "collectors-plus-full", "tag": "Best Value", "role_label": "Discovery + Full Size" } }
+      },
+      "block_order": ["four_play", "combo"]
+    }
+  },
+  "order": [
+    "hero",
+    "elixir_standard",
+    "four_identities",
+    "fragrance_finder",
+    "collectors_spotlight",
+    "bundles_gifting"
+  ]
+}

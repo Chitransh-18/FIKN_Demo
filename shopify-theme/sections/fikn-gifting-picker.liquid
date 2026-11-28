@@ -1,0 +1,29 @@
+{% comment %}
+  Section: Gifting "Who Is It For?" Picker
+  File: sections/fikn-gifting-picker.liquid
+  Hydrates automatically via assets/fikn-store.js ([data-fikn-gifting-picker]).
+{% endcomment %}
+
+<section class="fikn-section" id="gifting-picker">
+  <div class="fikn-container">
+    <div style="max-width:660px;margin-bottom:2.25rem;">
+      <span class="fikn-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="fikn-h2" style="margin-top:0.5rem;">{{ section.settings.heading }}</h2>
+      <p class="fikn-lead" style="margin-top:0.85rem;">{{ section.settings.subheading }}</p>
+    </div>
+
+    <div class="fikn-quiz-box" data-fikn-gifting-picker></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FIKN Gifting Picker",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Gifting Hub" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Gift Fine Fragrance Without Guessing His Taste" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Pick the recipient profile below to match the safest gift set or signature bottle." }
+  ],
+  "presets": [{ "name": "FIKN Gifting Picker" }]
+}
+{% endschema %}

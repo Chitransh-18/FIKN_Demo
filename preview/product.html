@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Detail — FIKN Elixir House</title>
+  <link rel="stylesheet" href="assets/fikn-tokens.css">
+</head>
+<body>
+  <main>
+    <section class="fikn-section">
+      <div class="fikn-container fikn-grid-2" id="pdp-hero"></div>
+    </section>
+
+    <section class="fikn-section fikn-surface-charcoal" id="pdp-pyramid-section"></section>
+
+    <section class="fikn-section" id="care-faq">
+      <div class="fikn-container fikn-grid-2">
+        <div>
+          <span class="fikn-eyebrow">Reviews Integration Slot</span>
+          <h2 class="fikn-h2" style="margin-top:0.5rem;">Customer Feedback</h2>
+          <div class="fikn-notice-banner" style="margin-top:1rem;">
+            Ready for <strong>Judge.me / Loox / Nector Reviews</strong> in Shopify Admin. Displays verified buyer badges, longevity ratings, and scent-specific photo reviews without fabricated testimonials.
+          </div>
+        </div>
+        <div>
+          <span class="fikn-eyebrow">Pre-Purchase Clarity</span>
+          <h2 class="fikn-h2" style="margin-top:0.5rem;margin-bottom:1.25rem;">Shipping, Returns &amp; Elixir Care</h2>
+          <div class="fikn-faq-item is-open">
+            <button type="button" class="fikn-faq-trigger" aria-expanded="true">How fast does FIKN ship across India? <span>+</span></button>
+            <div class="fikn-faq-panel">Free shipping across India on both Prepaid and COD orders. Orders dispatch in 1–2 business days (Metros: 2–4 business days; Rest of India: 4–7 business days) with live email and WhatsApp tracking.</div>
+          </div>
+          <div class="fikn-faq-item">
+            <button type="button" class="fikn-faq-trigger" aria-expanded="false">What is the return &amp; damaged delivery policy? <span>+</span></button>
+            <div class="fikn-faq-panel">Because fragrances are sealed personal care items, returns or exchanges aren't accepted for scent preference or opened bottles. If your item arrives damaged, leaking, or incorrect, contact care@fikn.com within 48 hours with photos/unboxing video for fast resolution.</div>
+          </div>
+          <div class="fikn-faq-item">
+            <button type="button" class="fikn-faq-trigger" aria-expanded="false">How should I apply a 30%+ concentration Elixir? <span>+</span></button>
+            <div class="fikn-faq-panel">Spray onto pulse points (wrists, neck, behind ears) or lightly on clothing and allow a moment for the French perfume oils to settle without rubbing. Store away from direct sunlight and bathroom humidity.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fikn-section fikn-surface-charcoal">
+      <div class="fikn-container">
+        <span class="fikn-eyebrow">Complete Your Rotation</span>
+        <h2 class="fikn-h2" style="margin-top:0.5rem;margin-bottom:2rem;">Pair With Another Identity</h2>
+        <div class="fikn-grid-3" id="pdp-related"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="fikn-sticky-atc" id="pdp-sticky-atc"></div>
+
+  <script src="assets/fikn-store.js"></script>
+  <script src="assets/preview-app.js"></script>
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const handle = params.get('handle') || 'fame';
+      const catalog = await window.FIKNPreview.loadCatalog();
+      const product = catalog.products.find((p) => p.handle === handle) || catalog.products[0];
+      document.title = product.title + ' — FIKN Elixir House';
+
+      const gallery = (product.gallery && product.gallery.length) ? product.gallery : [product.image];
+      const videoThumb = product.video
+        ? `<button type="button" class="fikn-thumb-btn" data-thumb-video="${product.video}" style="display:flex;align-items:center;justify-content:center;background:var(--fikn-charcoal);color:var(--fikn-brass);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.4rem;text-align:center;">▶ Play<br>Campaign Reel</button>`
+        : '';
+
+      document.getElementById('pdp-hero').innerHTML = `
+        <div class="fikn-gallery">
+          <div class="fikn-card__media fikn-pdp-stage" id="pdp-media-stage" style="border:1px solid var(--fikn-border-dark);border-top:3px solid ${product.accent};">
+            <span class="fikn-badge">${product.badge}</span>
+            <img id="pdp-main-img" src="${gallery[0]}" alt="${product.title}">
+            ${product.video ? `<video id="pdp-main-video" src="${product.video}" controls autoplay muted loop playsinline style="display:none;width:100%;height:100%;object-fit:cover;"></video>` : ''}
+            <canvas class="fikn-pdp-spray-canvas" id="pdp-spray-canvas" aria-hidden="true"></canvas>
+            ${product.handle === 'thrill' ? `<button type="button" class="fikn-pdp-spray-btn" id="pdp-spray-trigger">Preview Mist Spray</button>` : ''}
+          </div>
+          <div class="fikn-gallery__thumbs">
+            ${gallery.map((src, i) => `<button type="button" class="fikn-thumb-btn ${i === 0 ? 'is-active' : ''}" data-thumb-src="${src}"><img src="${src}" alt="${product.title} view ${i + 1}"></button>`).join('')}
+            ${videoThumb}
+          </div>
+        </div>
+        <div style="--scent-accent: ${product.accent};">
+          <span class="fikn-eyebrow"><span class="fikn-scent-dot"></span>${product.family} • ${product.mood} • ${product.volume}</span>
+          <h1 class="fikn-h1" style="margin-top:0.5rem;">${product.title}</h1>
+          <p style="color:var(--fikn-brass);font-size:0.84rem;letter-spacing:0.14em;text-transform:uppercase;margin:0.4rem 0 1.15rem;">${product.subtitle}</p>
+          <div class="fikn-price-row" style="margin-bottom:1.25rem;">
+            <span class="fikn-price" style="font-size:1.5rem;">${window.FIKN.formatINR(product.price)}</span>
+            <span class="fikn-mrp">${window.FIKN.formatINR(product.mrp)}</span>
+            <span class="fikn-volume-tag">Incl. of all taxes</span>
+          </div>
+          <p style="color:var(--fikn-text-ash);margin:0 0 1.4rem;">${product.description}</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0.75rem;margin-bottom:1.75rem;">
+            <div class="fikn-pyramid__tier"><div class="fikn-pyramid__label">Concentration</div><div>${product.concentration}</div></div>
+            <div class="fikn-pyramid__tier"><div class="fikn-pyramid__label">Wear &amp; Climate</div><div>${product.climate}</div></div>
+            <div class="fikn-pyramid__tier"><div class="fikn-pyramid__label">Occasions</div><div>${product.occasions.join(' • ')}</div></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;">
+            <button type="button" class="fikn-btn fikn-btn--brass" style="flex:1;min-width:220px;" data-add-handle="${product.handle}">
+              Add To Bag — ${window.FIKN.formatINR(product.price)}
+            </button>
+            <a href="finder.html" class="fikn-link-secondary">Not sure? Find Your Fragrance</a>
+          </div>
+          <p style="font-size:0.78rem;color:var(--fikn-text-ash);margin-top:0.95rem;">
+            Free India Shipping (Prepaid &amp; COD) • 1–2 Day Dispatch • <a href="collectors-edition.html" style="text-decoration:underline;color:var(--fikn-bone);">Or wear-test via Collector's Edition</a>
+          </p>
+        </div>
+      `;
+
+      document.getElementById('pdp-pyramid-section').innerHTML = `
+        <div class="fikn-container fikn-grid-2" style="--scent-accent: ${product.accent};">
+          <div>
+            <span class="fikn-eyebrow">Olfactory Architecture</span>
+            <h2 class="fikn-h2" style="margin-top:0.5rem;">Scent Pyramid</h2>
+            <div class="fikn-pyramid">
+              <div class="fikn-pyramid__tier"><div class="fikn-pyramid__label">Top Notes</div><div>${product.notes.top.join(' • ')}</div></div>
+              <div class="fikn-pyramid__tier"><div class="fikn-pyramid__label">Heart Notes</div><div>${product.notes.heart.join(' • ')}</div></div>
+              <div class="fikn-pyramid__tier"><div class="fikn-pyramid__label">Base Notes</div><div>${product.notes.base.join(' • ')}</div></div>
+            </div>
+          </div>
+          <div>
+            <span class="fikn-eyebrow">Brand Spec &amp; Wear Profile</span>
+            <h2 class="fikn-h2" style="margin-top:0.5rem;">${product.longevityClaim}</h2>
+            <p class="fikn-lead" style="margin-top:0.65rem;">Indicative scent profile across FIKN's 30%+ oil collection based on note density.</p>
+            <div class="fikn-meter">
+              <div class="fikn-meter__row"><span>Intensity</span><div class="fikn-meter__track"><div class="fikn-meter__fill" style="width:${product.meters.intensity}%"></div></div><span>${product.meters.intensity}%</span></div>
+              <div class="fikn-meter__row"><span>Projection</span><div class="fikn-meter__track"><div class="fikn-meter__fill" style="width:${product.meters.projection}%"></div></div><span>${product.meters.projection}%</span></div>
+              <div class="fikn-meter__row"><span>Warmth</span><div class="fikn-meter__track"><div class="fikn-meter__fill" style="width:${product.meters.warmth}%"></div></div><span>${product.meters.warmth}%</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const related = catalog.products.filter((p) => p.handle !== product.handle).slice(0, 3);
+      document.getElementById('pdp-related').innerHTML = related.map(window.FIKNPreview.productCardHtml).join('');
+
+      document.getElementById('pdp-sticky-atc').innerHTML = `
+        <div>
+          <strong style="display:block;font-size:0.9rem;">${product.title}</strong>
+          <span style="font-size:0.78rem;color:var(--fikn-brass);">${window.FIKN.formatINR(product.price)} • ${product.volume}</span>
+        </div>
+        <button type="button" class="fikn-btn fikn-btn--brass fikn-btn--sm" data-add-handle="${product.handle}">Add To Bag</button>
+      `;
+
+      await window.FIKNPreview.initPage('pdp');
+      document.querySelectorAll('.fikn-thumb-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.fikn-thumb-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const imgEl = document.getElementById('pdp-main-img');
+          const vidEl = document.getElementById('pdp-main-video');
+          if (btn.dataset.thumbVideo && vidEl) {
+            imgEl.style.display = 'none';
+            vidEl.style.display = 'block';
+            vidEl.currentTime = 0;
+            vidEl.play();
+          } else if (btn.dataset.thumbSrc) {
+            if (vidEl) { vidEl.pause(); vidEl.style.display = 'none'; }
+            imgEl.style.display = 'block';
+            imgEl.src = btn.dataset.thumbSrc;
+            imgEl.style.objectFit = (btn.dataset.thumbSrc.includes('ref-') || btn.dataset.thumbSrc.includes('concentration')) ? 'contain' : 'cover';
+          }
+        });
+      });
+
+      const pdpSprayBtn = document.getElementById('pdp-spray-trigger');
+      if (pdpSprayBtn && window.FIKN.triggerPdpMist) {
+        pdpSprayBtn.addEventListener('click', () => {
+          const sprayThumb = document.querySelector('[data-thumb-src*="img-thrill-spray"]');
+          if (sprayThumb) sprayThumb.click();
+          window.FIKN.triggerPdpMist('pdp-media-stage', 'pdp-spray-canvas');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

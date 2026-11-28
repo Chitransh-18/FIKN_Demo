@@ -1,0 +1,91 @@
+{% comment %}
+  Section: FIKN Cinematic Live Spray Opening Hero
+  File: sections/fikn-hero.liquid
+  Right-anchored enlarged bottle sprays full-screen mist; headline & Brass CTA reveal after ~2.4s.
+{% endcomment %}
+
+<section class="fikn-hero fikn-hero--animated" id="fikn-hero-opening">
+  <div class="fikn-hero__media">
+    {% if section.settings.hero_video != blank %}
+      {{ section.settings.hero_video | video_tag: id: 'fikn-hero-video', autoplay: true, loop: true, muted: true, playsinline: true }}
+    {% elsif section.settings.hero_image != blank %}
+      {{ section.settings.hero_image | image_url: width: 2000 | image_tag: loading: 'eager', alt: section.settings.heading }}
+    {% endif %}
+    <div class="fikn-hero__scrim"></div>
+  </div>
+
+  {% if section.settings.hero_video == blank %}
+    <canvas class="fikn-spray-canvas" id="fikn-spray-canvas" aria-hidden="true"></canvas>
+  {% endif %}
+  <button type="button" class="fikn-replay-btn" id="fikn-replay-spray">Replay Reveal</button>
+
+  <div class="fikn-container fikn-hero__stage">
+    <div class="fikn-hero__content">
+      {% if section.settings.eyebrow != blank %}
+        <span class="fikn-eyebrow fikn-hero__seq fikn-hero__seq--1">{{ section.settings.eyebrow }}</span>
+      {% endif %}
+      <h1 class="fikn-h1 fikn-hero__seq fikn-hero__seq--2" style="margin-top: 0.75rem;">{{ section.settings.heading }}</h1>
+      {% if section.settings.subheading != blank %}
+        <p class="fikn-lead fikn-hero__seq fikn-hero__seq--3" style="margin-top: 1rem;">{{ section.settings.subheading }}</p>
+      {% endif %}
+
+      <div class="fikn-hero__cta fikn-hero__seq fikn-hero__seq--4">
+        {% if section.settings.primary_label != blank %}
+          <a href="{{ section.settings.primary_link }}" class="fikn-btn fikn-btn--brass">
+            {{ section.settings.primary_label }}
+          </a>
+        {% endif %}
+        {% if section.settings.secondary_label != blank %}
+          <a href="{{ section.settings.secondary_link }}" class="fikn-link-secondary">
+            {{ section.settings.secondary_label }}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="fikn-hero__meta fikn-hero__seq fikn-hero__seq--5">
+        <div><strong>30%+ Oil Concentration</strong>French oils sourced from Grasse</div>
+        <div><strong>₹500 FIKN Money</strong>Earned with Collector's Edition</div>
+        <div><strong>Free India Shipping</strong>Prepaid &amp; COD • 1–2 Day Dispatch</div>
+      </div>
+    </div>
+
+    {% if section.settings.spray_bottle != blank %}
+      <div class="fikn-hero__bottle-col">
+        <div class="fikn-bottle-rig">
+          {{ section.settings.spray_bottle | image_url: width: 1000 | image_tag: class: 'fikn-spray-bottle', id: 'fikn-spray-bottle', loading: 'eager', alt: section.settings.heading }}
+          {% if section.settings.spray_cap != blank %}
+            {{ section.settings.spray_cap | image_url: width: 1000 | image_tag: class: 'fikn-spray-cap', id: 'fikn-spray-cap', loading: 'eager', alt: '' }}
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.FIKN && window.FIKN.initSprayOpening) {
+      window.FIKN.initSprayOpening();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "FIKN Cinematic Hero",
+  "settings": [
+    { "type": "image_picker", "id": "hero_image", "label": "Backdrop Lineup Image (16:9)" },
+    { "type": "image_picker", "id": "spray_bottle", "label": "Uncapped Spray Bottle (4:5)" },
+    { "type": "image_picker", "id": "spray_cap", "label": "Matching Cap PNG Layer (4:5)" },
+    { "type": "video", "id": "hero_video", "label": "Optional Reveal Video (MP4)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "India's Modern Elixir House" },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "30%+ French Oil. Zero Compromise." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "The older, denser form of fragrance the industry left behind—crafted in small batches with oils from Grasse and dedicated maceration." },
+    { "type": "text", "id": "primary_label", "label": "Key Brass CTA Label", "default": "Find Your Fragrance" },
+    { "type": "url", "id": "primary_link", "label": "Primary CTA Link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary Text Link", "default": "Shop Elixirs" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary Link URL" }
+  ],
+  "presets": [{ "name": "FIKN Cinematic Hero" }]
+}
+{% endschema %}

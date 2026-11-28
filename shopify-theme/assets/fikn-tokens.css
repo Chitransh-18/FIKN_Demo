@@ -1,0 +1,1436 @@
+/* ==========================================================================
+   FIKN — Design System Tokens & Core Styles (v2 — Scent-Wayfinding System)
+   Compatible with Shopify Online Store 2.0 (Dawn) & Local Storefront Preview
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --fikn-ink: #0b0b0c;
+  --fikn-charcoal: #17171a;
+  --fikn-bone: #f3efe8;
+  --fikn-bone-muted: #d6d0c6;
+  --fikn-brass: #b08d57;
+  --fikn-brass-hover: #c4a068;
+
+  /* Text Roles */
+  --fikn-text-on-dark: #f3efe8;
+  --fikn-text-ash: #a39d93;
+  --fikn-text-on-light: #0b0b0c;
+  --fikn-text-on-light-muted: #524e48;
+
+  /* Scent Wayfinding Accents */
+  --fikn-fame: #a8641f;
+  --fikn-thrill: #7a2e22;
+  --fikn-escape: #5e7f63;
+  --fikn-casanova: #c9b8a6;
+
+  /* Borders & Hairlines */
+  --fikn-border-dark: rgba(243, 239, 232, 0.14);
+  --fikn-border-dark-strong: rgba(243, 239, 232, 0.28);
+  --fikn-border-light: rgba(11, 11, 12, 0.14);
+
+  /* Typography */
+  --fikn-font-display: 'Cormorant Garamond', Georgia, serif;
+  --fikn-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & Motion */
+  --fikn-radius: 0px;
+  --fikn-container: 1320px;
+  --fikn-section-y: clamp(4.25rem, 7vw, 6.5rem);
+  --fikn-transition: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fikn-ink);
+  color: var(--fikn-text-on-dark);
+  font-family: var(--fikn-font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.fikn-container {
+  width: 100%;
+  max-width: var(--fikn-container);
+  margin: 0 auto;
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+}
+
+.fikn-section {
+  padding-block: var(--fikn-section-y);
+}
+
+.fikn-surface-bone {
+  background-color: var(--fikn-bone);
+  color: var(--fikn-text-on-light);
+}
+
+.fikn-surface-charcoal {
+  background-color: var(--fikn-charcoal);
+  color: var(--fikn-text-on-dark);
+}
+
+/* Typography */
+.fikn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fikn-brass);
+}
+
+.fikn-surface-bone .fikn-eyebrow {
+  color: #7c6034;
+}
+
+.fikn-h1,
+.fikn-h2,
+.fikn-h3 {
+  font-family: var(--fikn-font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin: 0;
+  line-height: 1.04;
+}
+
+.fikn-h1 {
+  font-size: clamp(2.8rem, 5.8vw, 5rem);
+}
+
+.fikn-h2 {
+  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+}
+
+.fikn-h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+}
+
+.fikn-lead {
+  font-size: clamp(0.96rem, 1.25vw, 1.08rem);
+  color: var(--fikn-text-ash);
+  max-width: 56ch;
+}
+
+.fikn-surface-bone .fikn-lead {
+  color: var(--fikn-text-on-light-muted);
+}
+
+/* Buttons: Square corners, uppercase, tracked.
+   Primary = Bone on Ink / Ink on Bone.
+   Brass = Reserved for ONE key CTA per screen.
+   Secondary = Underlined text link. */
+.fikn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.85rem;
+  border-radius: var(--fikn-radius);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition: background-color var(--fikn-transition), color var(--fikn-transition),
+    border-color var(--fikn-transition), opacity var(--fikn-transition);
+}
+
+.fikn-btn--primary {
+  background-color: var(--fikn-bone);
+  color: var(--fikn-ink);
+}
+
+.fikn-btn--primary:hover {
+  background-color: var(--fikn-bone-muted);
+}
+
+.fikn-btn--primary-ink {
+  background-color: var(--fikn-ink);
+  color: var(--fikn-bone);
+}
+
+.fikn-btn--primary-ink:hover {
+  background-color: #232328;
+}
+
+.fikn-btn--brass {
+  background-color: var(--fikn-brass);
+  color: var(--fikn-ink);
+  font-weight: 600;
+}
+
+.fikn-btn--brass:hover {
+  background-color: var(--fikn-brass-hover);
+}
+
+.fikn-btn--outline {
+  background-color: transparent;
+  color: var(--fikn-bone);
+  border-color: var(--fikn-border-dark-strong);
+}
+
+.fikn-btn--outline:hover {
+  border-color: var(--fikn-brass);
+  color: var(--fikn-brass);
+}
+
+.fikn-link-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: 0;
+  padding: 0.35rem 0;
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  transition: color var(--fikn-transition), border-color var(--fikn-transition);
+}
+
+.fikn-link-secondary:hover {
+  color: var(--fikn-brass);
+}
+
+.fikn-btn--sm {
+  padding: 0.7rem 1.25rem;
+  font-size: 0.7rem;
+}
+
+.fikn-btn--full {
+  width: 100%;
+}
+
+/* Header & Announcement */
+.fikn-announcement {
+  background-color: var(--fikn-charcoal);
+  border-bottom: 1px solid var(--fikn-border-dark);
+  text-align: center;
+  padding: 0.55rem 1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fikn-bone);
+}
+
+.fikn-announcement strong {
+  color: var(--fikn-brass);
+  font-weight: 500;
+}
+
+.fikn-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(11, 11, 12, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--fikn-border-dark);
+}
+
+.fikn-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  gap: 1.5rem;
+}
+
+.fikn-logo {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--fikn-font-display);
+  font-size: 1.85rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--fikn-bone);
+}
+
+.fikn-logo__img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.fikn-logo__img--footer {
+  height: 44px;
+}
+
+.fikn-logo span {
+  display: block;
+  font-family: var(--fikn-font-sans);
+  font-size: 0.5rem;
+  letter-spacing: 0.36em;
+  color: var(--fikn-brass);
+  margin-top: -2px;
+}
+
+.fikn-nav {
+  display: none;
+  align-items: center;
+  gap: 1.65rem;
+}
+
+.fikn-nav a {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fikn-text-ash);
+  transition: color var(--fikn-transition);
+}
+
+.fikn-nav a:hover,
+.fikn-nav a.is-active {
+  color: var(--fikn-bone);
+}
+
+.fikn-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fikn-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: 1px solid var(--fikn-border-dark);
+  color: var(--fikn-bone);
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--fikn-radius);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color var(--fikn-transition);
+}
+
+.fikn-icon-btn:hover {
+  border-color: var(--fikn-brass);
+}
+
+.fikn-cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background-color: var(--fikn-brass);
+  color: var(--fikn-ink);
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.fikn-mobile-toggle {
+  display: inline-flex;
+}
+
+@media (min-width: 1024px) {
+  .fikn-nav {
+    display: flex;
+  }
+  .fikn-mobile-toggle {
+    display: none;
+  }
+}
+
+.fikn-mobile-nav {
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.5rem 1.5rem;
+  background-color: var(--fikn-charcoal);
+  border-bottom: 1px solid var(--fikn-border-dark);
+}
+
+.fikn-mobile-nav.is-open {
+  display: flex;
+}
+
+.fikn-mobile-nav a {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--fikn-border-dark);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Hero Section */
+.fikn-hero {
+  position: relative;
+  min-height: clamp(560px, 84vh, 840px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-bottom: 1px solid var(--fikn-border-dark);
+}
+
+.fikn-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.fikn-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.72) contrast(1.06);
+  will-change: transform;
+}
+
+.fikn-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(11, 11, 12, 0.96) 0%,
+    rgba(11, 11, 12, 0.64) 48%,
+    rgba(11, 11, 12, 0.28) 100%
+  );
+}
+
+.fikn-hero__content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  max-width: 780px;
+}
+
+.fikn-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.fikn-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--fikn-border-dark);
+  font-size: 0.78rem;
+  color: var(--fikn-text-ash);
+}
+
+.fikn-hero__meta strong {
+  display: block;
+  color: var(--fikn-bone);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* 12-Column Responsive Grids */
+.fikn-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 1.5rem;
+}
+
+.fikn-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.fikn-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .fikn-grid-2 {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4.5rem;
+  }
+}
+
+/* Product Cards with Scent Wayfinding Accent */
+.fikn-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--fikn-charcoal);
+  border: 1px solid var(--fikn-border-dark);
+  border-top: 2px solid var(--scent-accent, var(--fikn-brass));
+  border-radius: var(--fikn-radius);
+  overflow: hidden;
+  transition: border-color var(--fikn-transition), transform var(--fikn-transition);
+}
+
+.fikn-card:hover {
+  border-color: var(--fikn-brass);
+  transform: translateY(-2px);
+}
+
+.fikn-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: var(--fikn-ink);
+  overflow: hidden;
+}
+
+.fikn-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fikn-card:hover .fikn-card__media img {
+  transform: scale(1.03);
+}
+
+.fikn-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.3rem 0.65rem;
+  background-color: rgba(11, 11, 12, 0.88);
+  border: 1px solid var(--fikn-brass);
+  color: var(--fikn-brass);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fikn-scent-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--scent-accent, var(--fikn-brass));
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+.fikn-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.4rem;
+  gap: 0.6rem;
+}
+
+.fikn-card__sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fikn-text-ash);
+}
+
+.fikn-card__title {
+  font-family: var(--fikn-font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.fikn-card__notes {
+  font-size: 0.83rem;
+  color: var(--fikn-text-ash);
+  margin: 0;
+}
+
+.fikn-card__footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fikn-border-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.fikn-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.fikn-price {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.fikn-mrp {
+  font-size: 0.84rem;
+  color: var(--fikn-text-ash);
+  text-decoration: line-through;
+}
+
+.fikn-volume-tag {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--fikn-text-ash);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Elixir Standard / Bone Cards */
+.fikn-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.fikn-proof-card {
+  padding: 1.85rem;
+  border: 1px solid var(--fikn-border-light);
+  border-top: 2px solid var(--fikn-brass);
+  background-color: #faf7f2;
+  border-radius: var(--fikn-radius);
+}
+
+.fikn-proof-card--highlight {
+  background-color: var(--fikn-ink);
+  color: var(--fikn-bone);
+  border-color: var(--fikn-brass);
+}
+
+/* Payment Gateway Badges */
+.fikn-payment-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fikn-pay-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 0.65rem;
+  background-color: var(--fikn-charcoal);
+  border: 1px solid var(--fikn-border-dark-strong);
+  color: var(--fikn-bone);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fikn-proof-bar {
+  height: 4px;
+  background-color: rgba(128, 128, 128, 0.2);
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.fikn-proof-bar > span {
+  display: block;
+  height: 100%;
+  background-color: var(--fikn-brass);
+}
+
+/* Scent Pyramid & Meters (PDP) */
+.fikn-pyramid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.fikn-pyramid__tier {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--fikn-border-dark);
+  border-left: 2px solid var(--scent-accent, var(--fikn-brass));
+  background-color: var(--fikn-charcoal);
+  border-radius: var(--fikn-radius);
+}
+
+.fikn-pyramid__label {
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fikn-brass);
+  margin-bottom: 0.25rem;
+}
+
+.fikn-meter {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.fikn-meter__row {
+  display: grid;
+  grid-template-columns: 110px 1fr 44px;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.82rem;
+}
+
+.fikn-meter__track {
+  height: 4px;
+  background-color: rgba(243, 239, 232, 0.12);
+}
+
+.fikn-meter__fill {
+  height: 100%;
+  background-color: var(--scent-accent, var(--fikn-brass));
+}
+
+/* Quiz / Fragrance Finder & Gifting Picker */
+.fikn-quiz-box {
+  background-color: var(--fikn-charcoal);
+  border: 1px solid var(--fikn-border-dark-strong);
+  border-radius: var(--fikn-radius);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.fikn-quiz-progress {
+  height: 2px;
+  background-color: var(--fikn-border-dark);
+  margin-bottom: 2rem;
+}
+
+.fikn-quiz-progress__fill {
+  height: 100%;
+  background-color: var(--fikn-brass);
+  transition: width var(--fikn-transition);
+}
+
+.fikn-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.fikn-quiz-option {
+  text-align: left;
+  padding: 1.25rem;
+  background-color: var(--fikn-ink);
+  border: 1px solid var(--fikn-border-dark);
+  color: var(--fikn-bone);
+  border-radius: var(--fikn-radius);
+  transition: border-color var(--fikn-transition), background-color var(--fikn-transition);
+}
+
+.fikn-quiz-option:hover,
+.fikn-quiz-option.is-selected {
+  border-color: var(--fikn-brass);
+  background-color: rgba(176, 141, 87, 0.12);
+}
+
+.fikn-quiz-option strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.fikn-quiz-option span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--fikn-text-ash);
+}
+
+/* Cart Drawer */
+.fikn-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--fikn-transition);
+}
+
+.fikn-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fikn-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(440px, 100vw);
+  height: 100vh;
+  background-color: var(--fikn-charcoal);
+  border-left: 1px solid var(--fikn-border-dark-strong);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--fikn-transition);
+}
+
+.fikn-drawer.is-open {
+  transform: translateX(0);
+}
+
+.fikn-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--fikn-border-dark);
+}
+
+.fikn-drawer__perk {
+  padding: 0.75rem 1.5rem;
+  background-color: rgba(176, 141, 87, 0.14);
+  border-bottom: 1px solid var(--fikn-border-dark);
+  font-size: 0.78rem;
+  color: var(--fikn-bone);
+}
+
+.fikn-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fikn-cart-item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--fikn-border-dark);
+}
+
+.fikn-cart-item img {
+  width: 72px;
+  height: 88px;
+  object-fit: cover;
+}
+
+.fikn-qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--fikn-border-dark-strong);
+}
+
+.fikn-qty-control button {
+  background: transparent;
+  border: 0;
+  color: var(--fikn-bone);
+  width: 28px;
+  height: 28px;
+}
+
+.fikn-qty-control span {
+  min-width: 26px;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.fikn-drawer__foot {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--fikn-border-dark);
+  background-color: var(--fikn-ink);
+}
+
+.fikn-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--fikn-text-ash);
+}
+
+/* Accordion */
+.fikn-faq-item {
+  border-bottom: 1px solid var(--fikn-border-dark);
+}
+
+.fikn-faq-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.15rem 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.fikn-faq-panel {
+  display: none;
+  padding-bottom: 1.15rem;
+  color: var(--fikn-text-ash);
+  font-size: 0.88rem;
+}
+
+.fikn-faq-item.is-open .fikn-faq-panel {
+  display: block;
+}
+
+/* Footer */
+.fikn-footer {
+  border-top: 1px solid var(--fikn-border-dark);
+  background-color: var(--fikn-ink);
+  padding-block: 4rem 2.5rem;
+}
+
+.fikn-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2.5rem;
+}
+
+.fikn-footer h4 {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fikn-brass);
+  margin: 0 0 1rem;
+}
+
+.fikn-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+  color: var(--fikn-text-ash);
+}
+
+.fikn-footer ul a:hover {
+  color: var(--fikn-bone);
+}
+
+/* Sticky Mobile ATC */
+.fikn-sticky-atc {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .fikn-sticky-atc {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    background-color: rgba(11, 11, 12, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--fikn-border-dark-strong);
+  }
+}
+
+/* Filter Pills & Notices */
+.fikn-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fikn-pill {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--fikn-border-dark-strong);
+  border-radius: var(--fikn-radius);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--fikn-text-ash);
+  transition: all var(--fikn-transition);
+}
+
+.fikn-pill.is-active,
+.fikn-pill:hover {
+  border-color: var(--fikn-bone);
+  color: var(--fikn-ink);
+  background-color: var(--fikn-bone);
+}
+
+.fikn-notice-banner {
+  padding: 0.8rem 1.1rem;
+  border: 1px dashed var(--fikn-brass);
+  background-color: rgba(176, 141, 87, 0.07);
+  font-size: 0.78rem;
+  color: var(--fikn-text-ash);
+  border-radius: var(--fikn-radius);
+}
+
+/* Subtle Fade & Motion Preference */
+.fikn-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fikn-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .fikn-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* PDP Multi-Image Gallery */
+.fikn-gallery {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.fikn-gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 0.65rem;
+}
+
+.fikn-pdp-stage {
+  position: relative;
+}
+
+.fikn-pdp-spray-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.fikn-pdp-spray-btn {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 5;
+  background: rgba(11, 11, 12, 0.84);
+  border: 1px solid var(--fikn-brass);
+  color: var(--fikn-bone);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fikn-pdp-spray-btn:hover {
+  background: var(--fikn-brass);
+  color: var(--fikn-ink);
+}
+
+.fikn-thumb-btn {
+  padding: 0;
+  border: 1px solid var(--fikn-border-dark);
+  background: var(--fikn-ink);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  opacity: 0.68;
+  transition: opacity var(--fikn-transition), border-color var(--fikn-transition);
+}
+
+.fikn-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fikn-thumb-btn.is-active,
+.fikn-thumb-btn:hover {
+  opacity: 1;
+  border-color: var(--fikn-brass);
+}
+
+/* Demo Payment Gateway Tabs */
+.fikn-gw-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.fikn-gw-tab {
+  padding: 0.7rem 0.5rem;
+  background: var(--fikn-ink);
+  border: 1px solid var(--fikn-border-dark-strong);
+  color: var(--fikn-text-ash);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fikn-gw-tab.is-active {
+  border-color: var(--fikn-brass);
+  color: var(--fikn-bone);
+  background: rgba(176, 141, 87, 0.14);
+}
+
+/* Floating Liquid AI / FIKN Money Concierge Bot */
+.fikn-bot-fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 60;
+  background-color: var(--fikn-ink);
+  color: var(--fikn-bone);
+  border: 1px solid var(--fikn-brass);
+  padding: 0.8rem 1.2rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.fikn-bot-fab:hover {
+  background-color: var(--fikn-brass);
+  color: var(--fikn-ink);
+}
+
+@media (max-width: 768px) {
+  .fikn-bot-fab {
+    bottom: 4.5rem;
+    right: 1rem;
+  }
+}
+
+.fikn-bot-panel {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 5rem;
+  width: min(390px, calc(100vw - 2rem));
+  max-height: 74vh;
+  z-index: 70;
+  display: none;
+  flex-direction: column;
+  background-color: var(--fikn-charcoal);
+  border: 1px solid var(--fikn-brass);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.fikn-bot-panel.is-open {
+  display: flex;
+}
+
+.fikn-bot-panel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.95rem 1.15rem;
+  background: var(--fikn-ink);
+  border-bottom: 1px solid var(--fikn-border-dark);
+}
+
+.fikn-bot-panel__msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.15rem;
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+}
+
+.fikn-bot-msg {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--fikn-border-dark);
+  background: var(--fikn-ink);
+  line-height: 1.55;
+}
+
+.fikn-bot-msg--user {
+  border-color: var(--fikn-brass);
+  background: rgba(176, 141, 87, 0.12);
+  margin-left: 1.5rem;
+}
+
+.fikn-bot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.65rem 1.15rem;
+  border-top: 1px solid var(--fikn-border-dark);
+  background: var(--fikn-ink);
+}
+
+.fikn-bot-chip {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fikn-border-dark-strong);
+  background: transparent;
+  color: var(--fikn-bone);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+
+.fikn-bot-chip:hover {
+  border-color: var(--fikn-brass);
+  color: var(--fikn-brass);
+}
+
+.fikn-bot-form {
+  display: flex;
+  border-top: 1px solid var(--fikn-border-dark);
+}
+
+.fikn-bot-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--fikn-ink);
+  border: 0;
+  color: var(--fikn-bone);
+  font-size: 0.82rem;
+}
+
+/* Live Perfume Spray Opening Sequence (Right-Anchored Large Bottle -> Full-Screen Mist -> 2.4s Text Reveal) */
+.fikn-hero {
+  position: relative;
+  min-height: clamp(600px, 88vh, 880px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--fikn-border-dark);
+  background-color: var(--fikn-ink);
+}
+
+.fikn-hero__stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+@media (min-width: 960px) {
+  .fikn-hero__stage {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+  }
+}
+
+.fikn-hero__content {
+  position: relative;
+  z-index: 4;
+  max-width: 640px;
+  padding-block: 1rem;
+}
+
+.fikn-hero__bottle-col {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .fikn-hero__bottle-col {
+    justify-content: flex-end;
+  }
+}
+
+.fikn-spray-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fikn-spray-bottle {
+  position: relative;
+  z-index: 2;
+  width: min(460px, 84vw);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.18) translateY(16px);
+  filter: drop-shadow(0 0 56px rgba(176, 141, 87, 0.28));
+  transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 2200ms cubic-bezier(0.22, 1, 0.36, 1);
+  mask-image: radial-gradient(ellipse at center, black 58%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 58%, transparent 90%);
+}
+
+.fikn-bottle-rig {
+  position: relative;
+  width: min(460px, 84vw);
+  aspect-ratio: 4 / 5;
+}
+
+.fikn-bottle-rig .fikn-spray-bottle {
+  width: 100%;
+  height: 100%;
+}
+
+.fikn-spray-cap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.18) translateY(16px);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fikn-hero--animated.is-stage-spray .fikn-spray-bottle {
+  opacity: 1;
+  transform: scale(1.08) translateY(0);
+}
+
+.fikn-hero--animated.is-stage-spray .fikn-spray-cap {
+  opacity: 1;
+  transform: scale(1.08) translateY(0);
+}
+
+.fikn-hero--animated.is-cap-off .fikn-spray-cap {
+  opacity: 0;
+  transform: scale(1.08) translateY(-88px);
+}
+
+.fikn-hero--animated.is-stage-reveal .fikn-spray-bottle {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.fikn-hero--animated.is-stage-reveal .fikn-spray-cap {
+  opacity: 0;
+  transform: scale(1) translateY(-96px);
+}
+
+.fikn-hero__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.94;
+  transition: opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fikn-hero--animated.is-stage-reveal .fikn-hero__media img {
+  opacity: 0.32;
+}
+
+.fikn-hero--animated.is-stage-reveal .fikn-hero__media video {
+  opacity: 0.62;
+}
+
+.fikn-hero--animated .fikn-hero__seq {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fikn-hero--animated.is-stage-reveal .fikn-hero__seq {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fikn-hero--animated.is-stage-reveal .fikn-hero__seq--2 {
+  transition-delay: 160ms;
+}
+
+.fikn-hero--animated.is-stage-reveal .fikn-hero__seq--3 {
+  transition-delay: 320ms;
+}
+
+.fikn-hero--animated.is-stage-reveal .fikn-hero__seq--4 {
+  transition-delay: 480ms;
+}
+
+.fikn-hero--animated.is-stage-reveal .fikn-hero__seq--5 {
+  transition-delay: 640ms;
+}
+
+.fikn-replay-btn {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3rem);
+  top: 1.25rem;
+  z-index: 6;
+  background: rgba(11, 11, 12, 0.78);
+  border: 1px solid var(--fikn-border-dark-strong);
+  color: var(--fikn-bone);
+  padding: 0.48rem 0.9rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fikn-replay-btn:hover {
+  border-color: var(--fikn-brass);
+  color: var(--fikn-brass);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fikn-spray-canvas,
+  .fikn-replay-btn {
+    display: none;
+  }
+  .fikn-spray-bottle,
+  .fikn-hero--animated .fikn-hero__media img,
+  .fikn-hero--animated .fikn-hero__seq {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
